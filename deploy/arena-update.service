@@ -1,0 +1,10 @@
+[Unit]
+Description=Deploy Arena production branch
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Environment="GIT_SSH_COMMAND=/usr/bin/ssh -oBatchMode=yes"
+WorkingDirectory=/opt/arena/game
+ExecStart=/bin/sh /opt/arena/game/deploy/update.sh

@@ -1,0 +1,25 @@
+name: arena
+services:
+  game:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      ALLOWED_ORIGIN: "${ARENA_ORIGIN:?Set ARENA_ORIGIN to the HTTPS origin without a trailing slash}"
+      QUEUE_SECONDS: "15"
+      TRAINING_TOOLS: "0"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"

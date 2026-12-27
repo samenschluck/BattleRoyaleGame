@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!apps/**
+!packages/**
+!tools/**
+!tests/**
+!art/**
+**/.env*
+**/node_modules
+**/dist
+**/*.pem
+**/*.key
+apps/client/public/icons
+apps/client/packed
